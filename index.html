@@ -16,25 +16,28 @@
     --muted: #888;
     --dimmed: #555;
     --radius: 10px;
-    --col-school: #1a2f4a;
-    --col-school-border: #3b82f6;
-    --col-school-text: #93c5fd;
-    --col-study: #1a3020;
-    --col-study-border: #22c55e;
-    --col-study-text: #86efac;
-    --col-code: #1f2a14;
-    --col-code-border: #84cc16;
-    --col-code-text: #bef264;
-    --col-sport: #2d1a1a;
-    --col-sport-border: #ef4444;
-    --col-sport-text: #fca5a5;
-    --col-hustle: #2a2010;
-    --col-hustle-border: #f59e0b;
-    --col-hustle-text: #fcd34d;
-    --col-spirit: #221a30;
-    --col-spirit-border: #a78bfa;
-    --col-spirit-text: #c4b5fd;
-    --col-life-border: #333;
+    --col-school-bg: #1a2f4a;
+    --col-school-bd: #3b82f6;
+    --col-school-tx: #93c5fd;
+    --col-study-bg: #1a3020;
+    --col-study-bd: #22c55e;
+    --col-study-tx: #86efac;
+    --col-code-bg: #1f2a14;
+    --col-code-bd: #84cc16;
+    --col-code-tx: #bef264;
+    --col-sport-bg: #2d1a1a;
+    --col-sport-bd: #ef4444;
+    --col-sport-tx: #fca5a5;
+    --col-hustle-bg: #2a2010;
+    --col-hustle-bd: #f59e0b;
+    --col-hustle-tx: #fcd34d;
+    --col-spirit-bg: #221a30;
+    --col-spirit-bd: #a78bfa;
+    --col-spirit-tx: #c4b5fd;
+    --col-eat-bg: #1e1a2a;
+    --col-eat-bd: #e879f9;
+    --col-eat-tx: #f0abfc;
+    --col-life-bd: #333;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -45,45 +48,15 @@
     padding: 2rem 1rem 4rem;
   }
   .container { max-width: 780px; margin: 0 auto; }
- 
   header { margin-bottom: 2.5rem; }
-  header h1 {
-    font-size: 1.9rem;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    color: var(--text);
-  }
-  header p {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-top: 4px;
-  }
- 
-  .legend {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-  }
-  .li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .ld {
-    width: 9px; height: 9px;
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
- 
-  .tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 1.25rem;
-  }
+  header h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.5px; color: var(--text); }
+  header p { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .ld { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
   .tab {
     padding: 8px 18px;
     border: 1px solid var(--border2);
@@ -97,78 +70,61 @@
     transition: all 0.15s;
   }
   .tab:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
-  .tab.active {
-    background: var(--surface2);
-    color: var(--text);
-    border-color: rgba(255,255,255,0.25);
-  }
- 
+  .tab.active { background: var(--surface2); color: var(--text); border-color: rgba(255,255,255,0.25); }
+
   .sat-row {
-    display: none;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    padding: 10px 14px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+    display: none; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--muted); margin-bottom: 1rem;
+    padding: 10px 14px; background: var(--surface);
+    border-radius: var(--radius); border: 1px solid var(--border);
   }
   .sat-row input { cursor: pointer; accent-color: #a78bfa; width: 15px; height: 15px; }
   .sat-row label { cursor: pointer; }
- 
+
   .no-study-note {
-    font-size: 13px;
-    color: var(--muted);
-    padding: 12px 14px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    margin-bottom: 10px;
-    font-style: italic;
+    font-size: 13px; color: var(--muted);
+    padding: 12px 14px; background: var(--surface);
+    border-radius: var(--radius); border: 1px solid var(--border);
+    margin-bottom: 10px; font-style: italic;
   }
- 
+
   .blk {
-    display: flex;
-    gap: 14px;
-    padding: 10px 14px;
-    border-radius: var(--radius);
-    margin-bottom: 5px;
-    border-left: 3px solid var(--col-life-border);
+    display: flex; gap: 14px; padding: 10px 14px;
+    border-radius: var(--radius); margin-bottom: 5px;
+    border-left: 3px solid var(--col-life-bd);
     background: var(--surface);
   }
-  .blk.school  { background: var(--col-school);  border-left-color: var(--col-school-border); }
-  .blk.study   { background: var(--col-study);   border-left-color: var(--col-study-border); }
-  .blk.code    { background: var(--col-code);    border-left-color: var(--col-code-border); }
-  .blk.sport   { background: var(--col-sport);   border-left-color: var(--col-sport-border); }
-  .blk.hustle  { background: var(--col-hustle);  border-left-color: var(--col-hustle-border); }
-  .blk.spirit  { background: var(--col-spirit);  border-left-color: var(--col-spirit-border); }
- 
+  .blk.school { background: var(--col-school-bg); border-left-color: var(--col-school-bd); }
+  .blk.study  { background: var(--col-study-bg);  border-left-color: var(--col-study-bd); }
+  .blk.code   { background: var(--col-code-bg);   border-left-color: var(--col-code-bd); }
+  .blk.sport  { background: var(--col-sport-bg);  border-left-color: var(--col-sport-bd); }
+  .blk.hustle { background: var(--col-hustle-bg); border-left-color: var(--col-hustle-bd); }
+  .blk.spirit { background: var(--col-spirit-bg); border-left-color: var(--col-spirit-bd); }
+  .blk.eat    { background: var(--col-eat-bg);    border-left-color: var(--col-eat-bd); }
+
   .bt {
-    font-size: 11.5px;
-    color: var(--dimmed);
-    min-width: 110px;
-    padding-top: 2px;
-    flex-shrink: 0;
-    font-family: 'DM Mono', monospace;
+    font-size: 11.5px; color: var(--dimmed);
+    min-width: 115px; padding-top: 2px;
+    flex-shrink: 0; font-family: 'DM Mono', monospace;
   }
   .bl { font-size: 14px; color: var(--text); font-weight: 500; }
   .bn { font-size: 12px; color: var(--muted); margin-top: 3px; }
- 
-  .blk.school .bt  { color: var(--col-school-text); opacity: 0.7; }
-  .blk.study .bt   { color: var(--col-study-text);  opacity: 0.7; }
-  .blk.code .bt    { color: var(--col-code-text);   opacity: 0.7; }
-  .blk.sport .bt   { color: var(--col-sport-text);  opacity: 0.7; }
-  .blk.hustle .bt  { color: var(--col-hustle-text); opacity: 0.7; }
-  .blk.spirit .bt  { color: var(--col-spirit-text); opacity: 0.7; }
- 
-  .blk.school .bl  { color: var(--col-school-text); }
-  .blk.study .bl   { color: var(--col-study-text); }
-  .blk.code .bl    { color: var(--col-code-text); }
-  .blk.sport .bl   { color: var(--col-sport-text); }
-  .blk.hustle .bl  { color: var(--col-hustle-text); }
-  .blk.spirit .bl  { color: var(--col-spirit-text); }
+
+  .blk.school .bt { color: var(--col-school-tx); opacity: 0.7; }
+  .blk.study .bt  { color: var(--col-study-tx);  opacity: 0.7; }
+  .blk.code .bt   { color: var(--col-code-tx);   opacity: 0.7; }
+  .blk.sport .bt  { color: var(--col-sport-tx);  opacity: 0.7; }
+  .blk.hustle .bt { color: var(--col-hustle-tx); opacity: 0.7; }
+  .blk.spirit .bt { color: var(--col-spirit-tx); opacity: 0.7; }
+  .blk.eat .bt    { color: var(--col-eat-tx);    opacity: 0.7; }
+
+  .blk.school .bl { color: var(--col-school-tx); }
+  .blk.study .bl  { color: var(--col-study-tx); }
+  .blk.code .bl   { color: var(--col-code-tx); }
+  .blk.sport .bl  { color: var(--col-sport-tx); }
+  .blk.hustle .bl { color: var(--col-hustle-tx); }
+  .blk.spirit .bl { color: var(--col-spirit-tx); }
+  .blk.eat .bl    { color: var(--col-eat-tx); }
 </style>
 </head>
 <body>
@@ -177,16 +133,17 @@
     <h1>Weekly Schedule</h1>
     <p>Education first. Everything else fits around it.</p>
   </header>
- 
+
   <div class="legend">
-    <div class="li"><div class="ld" style="background:var(--col-school-border)"></div>Class</div>
-    <div class="li"><div class="ld" style="background:var(--col-study-border)"></div>Study</div>
-    <div class="li"><div class="ld" style="background:var(--col-code-border)"></div>Coding</div>
-    <div class="li"><div class="ld" style="background:var(--col-sport-border)"></div>Sport</div>
-    <div class="li"><div class="ld" style="background:var(--col-hustle-border)"></div>Affiliate / Drawing</div>
-    <div class="li"><div class="ld" style="background:var(--col-spirit-border)"></div>Bible / Church</div>
+    <div class="li"><div class="ld" style="background:var(--col-school-bd)"></div>Class</div>
+    <div class="li"><div class="ld" style="background:var(--col-study-bd)"></div>Study</div>
+    <div class="li"><div class="ld" style="background:var(--col-code-bd)"></div>Coding</div>
+    <div class="li"><div class="ld" style="background:var(--col-sport-bd)"></div>Sport</div>
+    <div class="li"><div class="ld" style="background:var(--col-hustle-bd)"></div>Affiliate / Drawing</div>
+    <div class="li"><div class="ld" style="background:var(--col-spirit-bd)"></div>Bible / Church</div>
+    <div class="li"><div class="ld" style="background:var(--col-eat-bd)"></div>Meal / Nutrition</div>
   </div>
- 
+
   <div class="tabs" id="tabs">
     <button class="tab active" onclick="show(0)">Monday</button>
     <button class="tab" onclick="show(1)">Tuesday</button>
@@ -196,175 +153,181 @@
     <button class="tab" onclick="show(5)">Saturday</button>
     <button class="tab" onclick="show(6)">Sunday</button>
   </div>
- 
+
   <div class="sat-row" id="sat-toggle">
     <input type="checkbox" id="youth" onchange="reSat()">
     <label for="youth">Youth service this Saturday (no Friday church)</label>
   </div>
- 
+
   <div id="panels"></div>
 </div>
- 
+
 <script>
 var D = {
   mon: [
-    {t:'6:00 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'6:15 – 6:35',l:'Shower + get dressed',c:'life'},
-    {t:'6:35 – 7:15',l:'Breakfast',c:'life',n:'eggs, oats, protein shake — eat before leaving'},
-    {t:'7:15 AM',l:'Leave for school',c:'life'},
-    {t:'9:00 – 10:45',l:'Engineering Ethics (Lecture)',c:'school'},
-    {t:'10:45 – 10:55',l:'Snack break',c:'life'},
-    {t:'10:55 – 12:40',l:'Intro to Big Data (Lecture)',c:'school'},
-    {t:'12:40 – 1:00',l:'Lunch',c:'life'},
-    {t:'1:00 – 1:20',l:'Power nap (20 min)',c:'life'},
-    {t:'1:20 – 2:50',l:'Coding — Basketball App',c:'code'},
-    {t:'3:00 – 4:30',l:'Programming II Lab',c:'school'},
-    {t:'4:30 – 4:55',l:'Snack + rest',c:'life'},
-    {t:'4:55 – 6:40',l:'Programming II Lecture',c:'school'},
-    {t:'6:45 – 8:30',l:'Basketball practice',c:'sport'},
-    {t:'8:30 – 9:45',l:'Commute home',c:'life'},
-    {t:'9:45 – 10:30',l:'Dinner + shower',c:'life'},
-    {t:'10:30 – 11:00',l:'Wind down / free time',c:'life'},
-    {t:'11:00 PM',l:'Sleep',c:'life'},
+    {t:'6:00 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'6:15 – 6:35',   l:'Shower + get dressed',                  c:'life'},
+    {t:'6:35 – 7:15',   l:'Breakfast',                             c:'eat',   n:'eggs, oats, protein shake — aim 40–50g protein before leaving'},
+    {t:'7:15 AM',       l:'Leave for school',                      c:'life'},
+    {t:'9:00 – 10:45',  l:'Engineering Ethics (Lecture)',          c:'school'},
+    {t:'10:45 – 10:55', l:'Snack',                                 c:'eat',   n:'banana, protein bar or nuts — long stretch ahead, don\'t skip'},
+    {t:'10:55 – 12:40', l:'Intro to Big Data (Lecture)',           c:'school'},
+    {t:'12:40 – 1:10',  l:'Lunch',                                 c:'eat',   n:'rice, chicken, veg — proper meal before afternoon grind'},
+    {t:'1:10 – 1:30',   l:'Power nap (20 min)',                    c:'life'},
+    {t:'1:30 – 2:50',   l:'Coding — Basketball App',               c:'code'},
+    {t:'3:00 – 4:30',   l:'Programming II Lab',                    c:'school'},
+    {t:'4:30 – 4:50',   l:'Pre-practice snack',                    c:'eat',   n:'carb-heavy — banana + peanut butter or energy bar. Practice is coming'},
+    {t:'4:55 – 6:40',   l:'Programming II Lecture',                c:'school'},
+    {t:'6:45 – 8:30',   l:'Basketball practice',                   c:'sport'},
+    {t:'8:30 – 9:45',   l:'Commute home',                          c:'life'},
+    {t:'9:45 – 10:30',  l:'Post-practice dinner + shower',         c:'eat',   n:'biggest meal of the day — protein + carbs for overnight recovery, aim 50–60g protein'},
+    {t:'10:30 – 11:00', l:'Wind down / free time',                 c:'life'},
+    {t:'11:00 PM',      l:'Sleep',                                 c:'life'},
   ],
   tue: [
-    {t:'6:00 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'6:15 – 6:35',l:'Shower + get dressed',c:'life'},
-    {t:'6:35 – 7:15',l:'Breakfast',c:'life',n:'high protein — big meal before long gap'},
-    {t:'7:15 AM',l:'Leave for school',c:'life'},
-    {t:'9:00 – 10:30',l:'DBMS Lab',c:'school'},
-    {t:'10:30 – 11:00',l:'Snack + rest',c:'life'},
-    {t:'11:00 – 11:45',l:'Study — review DBMS or Big Data',c:'study',n:'fresh after class while it\'s still in your head'},
-    {t:'11:45 – 12:30',l:'Coding — Basketball App',c:'code'},
-    {t:'12:30 – 1:00',l:'Lunch',c:'life'},
-    {t:'1:00 – 1:20',l:'Power nap (20 min)',c:'life'},
-    {t:'1:20 – 2:00',l:'Plyometrics',c:'sport',n:'on campus or nearby outdoor space'},
-    {t:'2:00 – 2:30',l:'Cool down + snack',c:'life'},
-    {t:'3:00 – 4:45',l:'Database Management Systems (Lecture)',c:'school'},
-    {t:'4:45 PM',l:'Commute home',c:'life'},
-    {t:'6:00 – 6:30',l:'Dinner',c:'life'},
-    {t:'6:30 – 8:00',l:'Coding — Basketball App',c:'code'},
-    {t:'8:00 – 9:00',l:'Affiliate marketing',c:'hustle'},
-    {t:'9:00 – 10:00',l:'Study — Programming II or Ethics',c:'study',n:'lighter review before bed, not heavy cramming'},
-    {t:'10:00 – 11:00',l:'Free time / wind down',c:'life'},
-    {t:'11:00 PM',l:'Sleep',c:'life'},
+    {t:'6:00 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'6:15 – 6:35',   l:'Shower + get dressed',                  c:'life'},
+    {t:'6:35 – 7:15',   l:'Breakfast',                             c:'eat',   n:'eggs, oats, protein shake — 40–50g protein before the commute'},
+    {t:'7:15 AM',       l:'Leave for school',                      c:'life'},
+    {t:'9:00 – 10:30',  l:'DBMS Lab',                              c:'school'},
+    {t:'10:30 – 11:00', l:'Snack + rest',                          c:'eat',   n:'fruit, nuts or protein bar — refuel between sessions'},
+    {t:'11:00 – 11:45', l:'Study — review DBMS or Big Data',       c:'study', n:'fresh after class while it\'s still in your head'},
+    {t:'11:45 – 12:30', l:'Coding — Basketball App',               c:'code'},
+    {t:'12:30 – 1:10',  l:'Lunch',                                 c:'eat',   n:'rice or pasta, protein, veg — you have basketball tonight, load up on carbs'},
+    {t:'1:10 – 1:30',   l:'Power nap (20 min)',                    c:'life'},
+    {t:'1:30 – 2:10',   l:'Plyometrics',                           c:'sport', n:'keep it 30–40 min max — you have basketball tonight, don\'t gas yourself'},
+    {t:'2:10 – 2:40',   l:'Cool down + recovery snack',            c:'eat',   n:'protein shake or Greek yogurt — recover from plyo before DBMS lecture'},
+    {t:'3:00 – 4:45',   l:'Database Management Systems (Lecture)', c:'school'},
+    {t:'4:45 PM',       l:'Commute home',                          c:'life'},
+    {t:'5:45 – 6:15',   l:'Pre-basketball meal',                   c:'eat',   n:'light but filling — rice + chicken, no heavy food. Eat 45–60 min before you play'},
+    {t:'6:30 – 7:30',   l:'Light basketball (1 hr)',               c:'sport', n:'shooting, handles, light 1v1 — not a full grind. You already did plyo today'},
+    {t:'7:30 – 8:00',   l:'Post-basketball snack + shower',        c:'eat',   n:'protein shake or eggs — quick recovery. Full dinner if still hungry'},
+    {t:'8:00 – 9:00',   l:'Study — Programming II or Ethics',      c:'study', n:'lighter review, not heavy cramming'},
+    {t:'9:00 – 10:00',  l:'Affiliate marketing',                   c:'hustle'},
+    {t:'10:00 – 11:00', l:'Free time / wind down',                 c:'life'},
+    {t:'11:00 PM',      l:'Sleep',                                 c:'life'},
   ],
   wed: [
-    {t:'6:00 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'6:15 – 6:35',l:'Shower + get dressed',c:'life'},
-    {t:'6:35 – 7:15',l:'Breakfast',c:'life',n:'high protein'},
-    {t:'7:15 AM',l:'Leave for school',c:'life'},
-    {t:'9:00 – 10:45',l:'Engineering Ethics (Lecture)',c:'school'},
-    {t:'10:55 – 12:40',l:'Intro to Big Data (Lecture)',c:'school'},
-    {t:'12:40 – 1:00',l:'Lunch',c:'life'},
-    {t:'1:00 – 1:20',l:'Power nap (20 min)',c:'life'},
-    {t:'1:20 – 3:20',l:'Coding — Basketball App',c:'code',n:'biggest weekday coding block — protect this'},
-    {t:'3:20 – 4:30',l:'Affiliate marketing',c:'hustle'},
-    {t:'4:30 – 4:55',l:'Snack + break',c:'life'},
-    {t:'4:55 – 6:40',l:'Programming II Lecture',c:'school'},
-    {t:'6:45 – 8:30',l:'Basketball practice',c:'sport'},
-    {t:'8:30 – 9:45',l:'Commute home',c:'life'},
-    {t:'9:45 – 10:30',l:'Dinner + shower',c:'life'},
-    {t:'10:30 – 11:00',l:'Wind down',c:'life'},
-    {t:'11:00 PM',l:'Sleep',c:'life'},
+    {t:'6:00 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'6:15 – 6:35',   l:'Shower + get dressed',                  c:'life'},
+    {t:'6:35 – 7:15',   l:'Breakfast',                             c:'eat',   n:'eggs, oats, protein shake — 40–50g protein'},
+    {t:'7:15 AM',       l:'Leave for school',                      c:'life'},
+    {t:'9:00 – 10:45',  l:'Engineering Ethics (Lecture)',          c:'school'},
+    {t:'10:45 – 10:55', l:'Snack',                                 c:'eat',   n:'banana or protein bar — keep energy up'},
+    {t:'10:55 – 12:40', l:'Intro to Big Data (Lecture)',           c:'school'},
+    {t:'12:40 – 1:10',  l:'Lunch',                                 c:'eat',   n:'rice, protein, veg — fuel for long afternoon'},
+    {t:'1:10 – 1:30',   l:'Power nap (20 min)',                    c:'life'},
+    {t:'1:30 – 3:20',   l:'Coding — Basketball App',               c:'code',  n:'biggest weekday coding block — protect this'},
+    {t:'3:20 – 4:30',   l:'Affiliate marketing',                   c:'hustle'},
+    {t:'4:30 – 4:50',   l:'Pre-practice snack',                    c:'eat',   n:'carb-heavy — banana, rice cakes, energy bar. Practice incoming'},
+    {t:'4:55 – 6:40',   l:'Programming II Lecture',                c:'school'},
+    {t:'6:45 – 8:30',   l:'Basketball practice',                   c:'sport'},
+    {t:'8:30 – 9:45',   l:'Commute home',                          c:'life'},
+    {t:'9:45 – 10:30',  l:'Post-practice dinner + shower',         c:'eat',   n:'biggest meal — protein + carbs for overnight recovery, aim 50–60g protein'},
+    {t:'10:30 – 11:00', l:'Wind down',                             c:'life'},
+    {t:'11:00 PM',      l:'Sleep',                                 c:'life'},
   ],
   thu: [
-    {t:'6:00 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'6:15 – 6:35',l:'Shower + get dressed',c:'life'},
-    {t:'6:35 – 7:00',l:'Breakfast',c:'life',n:'biggest meal — most home time today'},
-    {t:'7:00 – 9:00',l:'Deep coding — Basketball App',c:'code',n:'2 hrs uninterrupted at home, best focus window'},
-    {t:'9:00 – 10:30',l:'Study — all subjects rotation',c:'study',n:'Thursday is your heaviest study day — use it'},
-    {t:'10:30 – 11:00',l:'Affiliate marketing',c:'hustle'},
-    {t:'11:00 – 11:45',l:'Drawing',c:'hustle'},
-    {t:'11:45 – 12:15',l:'Lunch',c:'life'},
-    {t:'12:15 – 12:35',l:'Power nap (20 min)',c:'life'},
-    {t:'12:35 – 1:05',l:'Pack up + get ready',c:'life'},
-    {t:'1:15 PM',l:'Leave for school',c:'life'},
-    {t:'3:00 – 4:45',l:'Database Management Systems (Lecture)',c:'school'},
-    {t:'4:45 PM',l:'Commute home',c:'life'},
-    {t:'6:00 – 6:30',l:'Dinner',c:'life'},
-    {t:'6:30 – 7:30',l:'Study — DBMS focus (post-lecture)',c:'study',n:'best time to reinforce what you just heard in class'},
-    {t:'7:30 – 9:00',l:'Coding — Basketball App',c:'code'},
-    {t:'9:00 – 10:00',l:'Free time',c:'life'},
-    {t:'10:00 – 11:00',l:'Wind down',c:'life'},
-    {t:'11:00 PM',l:'Sleep',c:'life'},
+    {t:'6:00 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'6:15 – 6:35',   l:'Shower + get dressed',                  c:'life'},
+    {t:'6:35 – 7:15',   l:'Breakfast',                             c:'eat',   n:'biggest breakfast of the week — eggs, oats, fruit, protein shake. Most home time today'},
+    {t:'7:15 – 9:15',   l:'Deep coding — Basketball App',          c:'code',  n:'2 hrs uninterrupted at home, best focus window of the week'},
+    {t:'9:15 – 10:45',  l:'Study — all subjects rotation',         c:'study', n:'Thursday is your heaviest study day — use it'},
+    {t:'10:45 – 11:00', l:'Snack',                                 c:'eat',   n:'banana, protein bar or yogurt — keep energy stable mid-morning'},
+    {t:'11:00 – 11:45', l:'Affiliate marketing',                   c:'hustle'},
+    {t:'11:45 – 12:30', l:'Drawing',                               c:'hustle'},
+    {t:'12:30 – 1:15',  l:'Lunch',                                 c:'eat',   n:'big meal — rice, chicken, veg. You have a heavy basketball session tonight, carb load here'},
+    {t:'1:15 – 1:35',   l:'Power nap (20 min)',                    c:'life'},
+    {t:'1:35 – 2:00',   l:'Pack up + get ready',                   c:'life'},
+    {t:'2:00 PM',       l:'Leave for school',                      c:'life'},
+    {t:'3:00 – 4:45',   l:'Database Management Systems (Lecture)', c:'school'},
+    {t:'4:45 PM',       l:'Commute home',                          c:'life'},
+    {t:'5:30 – 6:00',   l:'Pre-basketball meal',                   c:'eat',   n:'rice + protein or pasta — heavy session in 30–45 min. No junk, no skipping this'},
+    {t:'6:00 – 7:45',   l:'Heavy basketball session (1.5–2 hrs)',  c:'sport', n:'full workout — drills, conditioning, 1v1 or pickup. This is the hard session of the week'},
+    {t:'7:45 – 8:30',   l:'Post-session recovery meal + shower',   c:'eat',   n:'biggest post-workout meal of the week — protein + carbs immediately. Chicken rice or eggs + shake'},
+    {t:'8:30 – 9:30',   l:'Study — DBMS focus (post-lecture)',     c:'study', n:'reinforce what you just heard in class today while it\'s fresh'},
+    {t:'9:30 – 10:00',  l:'Free time',                             c:'life'},
+    {t:'10:00 – 11:00', l:'Wind down',                             c:'life'},
+    {t:'11:00 PM',      l:'Sleep',                                 c:'life'},
   ],
   fri: [
-    {t:'7:00 AM',l:'Wake up + Bible',c:'spirit',n:'slight sleep-in — no school today'},
-    {t:'7:30 – 8:00',l:'Pre-gym breakfast (light)',c:'life'},
-    {t:'8:00 – 9:30',l:'Gym session',c:'sport'},
-    {t:'9:30 – 10:00',l:'Shower + protein shake',c:'life'},
-    {t:'10:00 – 11:30',l:'Study — weekly review all subjects',c:'study',n:'best day for big-picture review before the weekend'},
-    {t:'11:30 – 1:00',l:'Coding — Basketball App',c:'code'},
-    {t:'1:00 – 1:30',l:'Lunch',c:'life'},
-    {t:'1:30 – 3:00',l:'Affiliate marketing — Pinterest batch pins',c:'hustle'},
-    {t:'3:00 – 4:00',l:'Drawing',c:'hustle'},
-    {t:'4:00 – 5:00',l:'Free time',c:'life'},
-    {t:'5:00 – 5:30',l:'Get ready + eat before church',c:'life'},
-    {t:'6:00 – 11:00',l:'Church',c:'spirit'},
-    {t:'11:00 – 11:30',l:'Wind down + sleep',c:'life'},
+    {t:'7:00 AM',       l:'Wake up + Bible',                       c:'spirit', n:'slight sleep-in — no school today'},
+    {t:'7:30 – 8:00',   l:'Pre-gym breakfast',                     c:'eat',    n:'eggs + oats — light but 30–40g protein. Don\'t train on empty'},
+    {t:'8:00 – 9:30',   l:'Gym session',                           c:'sport'},
+    {t:'9:30 – 10:00',  l:'Post-gym protein shake + shower',       c:'eat',    n:'30–40g protein immediately after. Then get into study mode'},
+    {t:'10:00 – 11:30', l:'Study — weekly review all subjects',    c:'study',  n:'best day for big-picture review before the weekend'},
+    {t:'11:30 – 1:00',  l:'Coding — Basketball App',               c:'code'},
+    {t:'1:00 – 1:40',   l:'Lunch',                                 c:'eat',    n:'full meal — you\'ve trained and studied all morning, eat properly'},
+    {t:'1:40 – 3:00',   l:'Affiliate marketing — Pinterest batch', c:'hustle'},
+    {t:'3:00 – 4:00',   l:'Drawing',                               c:'hustle'},
+    {t:'4:00 – 5:00',   l:'Free time',                             c:'life'},
+    {t:'5:00 – 5:30',   l:'Meal before church',                    c:'eat',    n:'eat properly — you\'re out till 11pm, don\'t go hungry into a 5-hour service'},
+    {t:'5:30 – 6:00',   l:'Get ready + leave',                     c:'life'},
+    {t:'6:00 – 11:00',  l:'Church',                                c:'spirit'},
+    {t:'11:00 – 11:30', l:'Wind down + sleep',                     c:'life'},
   ],
   sat_reg: [
-    {t:'7:30 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'8:00 – 8:30',l:'Breakfast',c:'life',n:'high protein'},
-    {t:'8:30 – 10:00',l:'Gym session',c:'sport'},
-    {t:'10:00 – 10:30',l:'Shower + protein',c:'life'},
-    {t:'10:30 – 12:00',l:'Coding — Basketball App',c:'code'},
-    {t:'12:00 – 12:45',l:'Study — weak areas from the week',c:'study'},
-    {t:'12:45 – 1:15',l:'Lunch',c:'life'},
-    {t:'1:15 – 2:30',l:'Affiliate marketing + Pinterest',c:'hustle'},
-    {t:'2:30 – 3:30',l:'Free time',c:'life'},
-    {t:'3:30 – 4:30',l:'Drawing',c:'hustle'},
-    {t:'4:30 – 5:30',l:'Rest + snack',c:'life'},
-    {t:'5:30 – 6:00',l:'Get ready',c:'life'},
-    {t:'6:00 – 8:30',l:'5v5 Basketball',c:'sport'},
-    {t:'8:30 PM',l:'Home + dinner',c:'life'},
-    {t:'9:30 – 11:30',l:'Wind down / free time',c:'life'},
-    {t:'11:30 PM',l:'Sleep',c:'life'},
+    {t:'7:30 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'8:00 – 8:30',   l:'Pre-gym breakfast',                     c:'eat',    n:'eggs + oats — 30–40g protein before gym'},
+    {t:'8:30 – 10:00',  l:'Gym session',                           c:'sport'},
+    {t:'10:00 – 10:30', l:'Post-gym protein shake + shower',       c:'eat',    n:'30–40g protein immediately after'},
+    {t:'10:30 – 12:00', l:'Coding — Basketball App',               c:'code'},
+    {t:'12:00 – 12:45', l:'Study — weak areas from the week',      c:'study'},
+    {t:'12:45 – 1:20',  l:'Lunch',                                 c:'eat',    n:'full meal — you have 5v5 tonight, carb up at lunch'},
+    {t:'1:20 – 2:30',   l:'Affiliate marketing + Pinterest',       c:'hustle'},
+    {t:'2:30 – 3:30',   l:'Free time',                             c:'life'},
+    {t:'3:30 – 4:30',   l:'Drawing',                               c:'hustle'},
+    {t:'4:30 – 5:00',   l:'Pre-basketball snack',                  c:'eat',    n:'banana, rice cakes or energy bar — carbs before 5v5'},
+    {t:'5:00 – 5:30',   l:'Rest + get ready',                      c:'life'},
+    {t:'6:00 – 8:30',   l:'5v5 Basketball',                        c:'sport'},
+    {t:'8:30 – 9:15',   l:'Post-game recovery meal',               c:'eat',    n:'protein + carbs — biggest meal of the evening, don\'t skip this'},
+    {t:'9:15 – 11:00',  l:'Wind down / free time',                 c:'life'},
+    {t:'11:30 PM',      l:'Sleep',                                 c:'life'},
   ],
   sat_youth: [
-    {t:'7:30 AM',l:'Wake up + Bible',c:'spirit'},
-    {t:'8:00 – 8:30',l:'Breakfast',c:'life'},
-    {t:'8:30 – 9:30',l:'Gym (shorter session)',c:'sport'},
-    {t:'9:30 – 10:00',l:'Shower + get ready',c:'life'},
-    {t:'10:00 – 2:00',l:'Youth service (incl. commute)',c:'spirit'},
-    {t:'2:00 – 2:30',l:'Lunch',c:'life'},
-    {t:'2:30 – 3:30',l:'Study — catch up on anything missed',c:'study'},
-    {t:'3:30 – 5:00',l:'Coding — Basketball App',c:'code'},
-    {t:'5:00 – 5:30',l:'Snack + get ready',c:'life'},
-    {t:'6:00 – 8:30',l:'5v5 Basketball',c:'sport'},
-    {t:'8:30 PM',l:'Home + dinner',c:'life'},
-    {t:'9:30 – 11:30',l:'Wind down',c:'life'},
-    {t:'11:30 PM',l:'Sleep',c:'life'},
+    {t:'7:30 AM',       l:'Wake up + Bible',                       c:'spirit'},
+    {t:'8:00 – 8:30',   l:'Pre-gym breakfast',                     c:'eat',    n:'eggs + oats — 30–40g protein'},
+    {t:'8:30 – 9:30',   l:'Gym (shorter session)',                  c:'sport'},
+    {t:'9:30 – 10:00',  l:'Post-gym shake + shower + get ready',   c:'eat',    n:'protein shake immediately after'},
+    {t:'10:00 – 2:00',  l:'Youth service (incl. commute)',         c:'spirit'},
+    {t:'2:00 – 2:45',   l:'Lunch',                                 c:'eat',    n:'full meal after service — you have 5v5 tonight, load up on carbs'},
+    {t:'2:45 – 3:45',   l:'Study — catch up on anything missed',   c:'study'},
+    {t:'3:45 – 5:00',   l:'Coding — Basketball App',               c:'code'},
+    {t:'5:00 – 5:20',   l:'Pre-basketball snack',                  c:'eat',    n:'banana, rice cakes or energy bar before 5v5'},
+    {t:'5:20 – 6:00',   l:'Rest + get ready',                      c:'life'},
+    {t:'6:00 – 8:30',   l:'5v5 Basketball',                        c:'sport'},
+    {t:'8:30 – 9:15',   l:'Post-game recovery meal',               c:'eat',    n:'protein + carbs — don\'t skip this even if you\'re tired'},
+    {t:'9:15 – 11:00',  l:'Wind down',                             c:'life'},
+    {t:'11:30 PM',      l:'Sleep',                                 c:'life'},
   ],
   sun: [
-    {t:'8:00 AM',l:'Wake up + Bible',c:'spirit',n:'rest day feel — earned the lie-in'},
-    {t:'8:30 – 9:00',l:'Breakfast',c:'life',n:'high protein'},
-    {t:'9:00 – 10:30',l:'Gym session',c:'sport'},
-    {t:'10:30 – 11:00',l:'Shower + protein shake',c:'life'},
-    {t:'11:00 – 12:30',l:'Study — prep for the week ahead',c:'study',n:'Sunday study sets you up — review notes, prep assignments'},
-    {t:'12:30 – 1:00',l:'Lunch',c:'life'},
-    {t:'1:00 – 3:00',l:'Coding — Basketball App',c:'code'},
-    {t:'3:00 – 4:00',l:'Affiliate marketing',c:'hustle'},
-    {t:'4:00 – 4:30',l:'Drawing',c:'hustle'},
-    {t:'4:30 – 5:00',l:'Free time',c:'life'},
-    {t:'5:00 – 5:30',l:'Snack + get ready',c:'life'},
-    {t:'6:00 – 8:30',l:'Basketball',c:'sport'},
-    {t:'8:30 PM',l:'Home + dinner',c:'life'},
-    {t:'9:30 – 10:30',l:'Week planning + journal',c:'life',n:'plan Mon–Wed before the chaos starts'},
-    {t:'11:00 PM',l:'Sleep',c:'life'},
+    {t:'8:00 AM',       l:'Wake up + Bible',                       c:'spirit', n:'rest day feel — earned the lie-in'},
+    {t:'8:30 – 9:00',   l:'Pre-gym breakfast',                     c:'eat',    n:'eggs, oats, protein shake — 40–50g protein'},
+    {t:'9:00 – 10:30',  l:'Gym session',                           c:'sport'},
+    {t:'10:30 – 11:00', l:'Post-gym shake + shower',               c:'eat',    n:'30–40g protein immediately after'},
+    {t:'11:00 – 12:30', l:'Study — prep for the week ahead',       c:'study',  n:'review notes, prep assignments — Sunday study sets your whole week up'},
+    {t:'12:30 – 1:10',  l:'Lunch',                                 c:'eat',    n:'proper meal — you have basketball tonight, load carbs'},
+    {t:'1:10 – 3:00',   l:'Coding — Basketball App',               c:'code'},
+    {t:'3:00 – 4:00',   l:'Affiliate marketing',                   c:'hustle'},
+    {t:'4:00 – 4:30',   l:'Drawing',                               c:'hustle'},
+    {t:'4:30 – 5:00',   l:'Pre-basketball snack',                  c:'eat',    n:'banana, rice cakes or energy bar before 6pm basketball'},
+    {t:'5:00 – 5:30',   l:'Rest + get ready',                      c:'life'},
+    {t:'6:00 – 8:30',   l:'Basketball',                            c:'sport'},
+    {t:'8:30 – 9:15',   l:'Post-game recovery meal',               c:'eat',    n:'protein + carbs before bed — don\'t skip this'},
+    {t:'9:15 – 10:15',  l:'Week planning + journal',               c:'life',   n:'plan Mon–Wed before the chaos starts'},
+    {t:'11:00 PM',      l:'Sleep',                                 c:'life'},
   ]
 };
- 
-var days = ['mon','tue','wed','thu','fri','sat','sun'];
-var noStudyDays = [0, 2]; // mon, wed
+
+var noStudyDays = [0, 2];
 var youth = false;
- 
+
 function getData(i) {
+  var keys = ['mon','tue','wed','thu','fri','sat','sun'];
   if (i === 5) return youth ? D.sat_youth : D.sat_reg;
-  return D[days[i]];
+  return D[keys[i]];
 }
- 
+
 function render(i) {
   var blocks = getData(i);
   var html = '';
@@ -376,18 +339,18 @@ function render(i) {
   }).join('');
   return html;
 }
- 
+
 function show(i) {
   document.querySelectorAll('.tab').forEach(function(t, j) { t.classList.toggle('active', j === i); });
   document.getElementById('sat-toggle').style.display = i === 5 ? 'flex' : 'none';
   document.getElementById('panels').innerHTML = render(i);
 }
- 
+
 function reSat() {
   youth = document.getElementById('youth').checked;
   show(5);
 }
- 
+
 show(0);
 </script>
 </body>
